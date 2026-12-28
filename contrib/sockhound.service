@@ -1,0 +1,20 @@
+[Unit]
+Description=Sockhound Live Outbound Connection Watchdog
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/sockhound --config /etc/sockhound/sockhound.toml
+Restart=on-failure
+RestartSec=3s
+AmbientCapabilities=CAP_NET_ADMIN CAP_BPF CAP_PERFMON CAP_SYS_PTRACE
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_BPF CAP_PERFMON CAP_SYS_PTRACE
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+LogsDirectory=sockhound
+ReadWritePaths=/var/log/sockhound
+
+[Install]
+WantedBy=multi-user.target
