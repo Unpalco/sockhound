@@ -1,4 +1,11 @@
-# 🐕 Sockhound — Live Outbound Connection Watchdog
+<div align="center">
+  <h1>🐕 Sockhound</h1>
+  <p>A project that monitors outbound process connections in real time, resolves hosts, and flags unexpected traffic.</p>
+</div>
+
+> Note, this project is intended to be as a learning project, if you would like to contribute? I'd really appreciate that!
+
+## Live Outbound Connection Watchdog
 
 A tiny, zero-dependency Linux CLI that watches every program dialing out of
 your machine and flags anything unusual **in real time**.
