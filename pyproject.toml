@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sockhound"
+version = "0.1.0"
+description = "Live outbound socket watchdog that tracks processes dialing out in real time, resolves destinations, and alerts on unexpected egress."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [{ name = "Sockhound contributors" }]
+keywords = ["networking", "security", "egress", "sockets", "linux", "watchdog", "monitoring", "procfs", "cli"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: System :: Monitoring",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+sockhound = "sockhound.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Unpalco/sockhound"
+
+[tool.setuptools.packages.find]
+include = ["sockhound*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,63 @@
+# Sockhound default configuration.
+# Install system-wide at /etc/sockhound/sockhound.toml or per-user at
+# ~/.config/sockhound/sockhound.toml.  Every key is optional; omitted
+# keys fall back to the values shown here.
+
+[watchdog]
+# Polling interval when falling back to /proc/net/{tcp,udp}; ignored when eBPF tracepoints are active
+backend = "auto" # "auto" | "ebpf" | "procfs"
+poll_interval_ms = 250
+track_ipv4 = true
+track_ipv6 = true
+track_udp = true
+ignore_loopback = true
+ignore_link_local = true
+dedupe_window_sec = 30
+
+[resolution]
+reverse_dns = true
+dns_timeout_ms = 400
+cache_ttl_sec = 600
+resolve_uid_to_user = true
+capture_cmdline = true
+capture_parent_pid = true
+# Extension: resolve origin ASN via Team Cymru DNS TXT (extra lookups)
+resolve_asn = false
+
+[policy]
+# "observe" logs every new outbound dial; "alert" flags anything outside allow rules
+mode = "alert" # "observe" | "alert"
+# Extension: allowlist file blessed via `sockhound baseline add`,
+# `--learn`, or the interactive `a` key (relative to this config file)
+baseline_file = "baseline.json"
+
+# Trusted outbound destinations and binaries (evaluated before alerts fire)
+[[policy.allow]]
+process = "/usr/bin/curl"
+ports = [80, 443]
+
+[[policy.allow]]
+process = "/usr/bin/ssh"
+ports = [22]
+
+[[policy.allow]]
+cidr = ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+ports = [53, 123]
+
+# High-signal triggers that always alert even in permissive setups
+[[policy.watch]]
+name = "raw-nonstandard-egress"
+ports = [4444, 5555, 6667, 8443, 9001]
+severity = "high"
+
+[[policy.watch]]
+name = "tmp-binary-dial"
+process_prefix = ["/tmp/", "/var/tmp/", "/dev/shm/"]
+severity = "critical"
+
+[output]
+format = "json" # "json" | "text"
+stdout = true
+log_file = "/var/log/sockhound/events.jsonl"
+rotate_max_mb = 50
+rotate_keep = 5
